@@ -88,11 +88,25 @@ LinguaFrog 想做的是一个开源、可自托管、课程内容社区共创的
 
 ## 本地开发
 
+需要先装好 [Flutter SDK](https://docs.flutter.dev/get-started/install)（3.19+）。
+
 ```bash
-# 规划阶段，代码即将到来
 git clone https://github.com/wenweiqi114514wenweiqi-ux/lingua-frog.git
 cd lingua-frog
+
+# 仓库只包含 Dart 代码与课程数据，平台目录（android/ios/web 等）
+# 用 flutter create 补齐（不会覆盖 lib/ 与 assets/）：
+flutter create . --project-name lingua_frog --org com.linguafrog
+
+flutter pub get
+flutter run          # 接上手机/模拟器，或加 -d chrome 跑 Web 版
 ```
+
+常用命令：`flutter analyze` 静态检查，`flutter test` 跑单元测试。
+
+> 注意：`flutter create .` 生成的默认 `test/widget_test.dart` 是计数器示例，
+> 与本项目无关，生成后请删除它（本项目自带 `test/course_test.dart`）。
+> 听力题用系统 TTS 朗读日语，设备需有日语语音包；没有时不影响答题流程。
 
 ## 许可证
 
